@@ -1,0 +1,94 @@
+/*
+ * Public booking status page (/status.php).
+ *
+ * Standalone styles — this page is intentionally not wrapped in the main
+ * site shell so customers who follow a status link from email see a
+ * minimal, fast-loading page without auth chrome.
+ */
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 0 20px;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+h1       { margin: 0 0 4px; font-size: 28px; }
+.sub     { color: #64748b; margin: 0 0 24px; }
+
+/* Card containers --------------------------------------------------------- */
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+}
+
+/* Status badges ----------------------------------------------------------- */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.badge.pending     { background: #fef3c7; color: #92400e; }
+.badge.confirmed   { background: #dcfce7; color: #166534; }
+.badge.rescheduled { background: #dbeafe; color: #1e40af; }
+.badge.completed   { background: #e0e7ff; color: #3730a3; }
+.badge.cancelled   { background: #fee2e2; color: #991b1b; }
+
+/* Appointment details list ----------------------------------------------- */
+dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+}
+dt { color: #64748b; font-size: 13px; }
+dd { margin: 0; }
+
+/* Action buttons --------------------------------------------------------- */
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.btn.primary   { background: #0f172a; color: #fff;     }
+.btn.secondary { background: #e2e8f0; color: #0f172a;  }
+
+/* Status-event timeline -------------------------------------------------- */
+.timeline           { list-style: none; padding: 0; margin: 12px 0 0; }
+.timeline li        { border-left: 2px solid #e2e8f0; padding: 6px 0 14px 14px; position: relative; }
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -7px; top: 10px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+.timeline li.last::before { background: #0f172a; }
+.timeline .t              { font-size: 13px; color: #64748b; }
+
+footer {
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 32px;
+}

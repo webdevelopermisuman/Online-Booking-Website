@@ -1,0 +1,143 @@
+/*
+ * Admin console layout (used by includes/admin_layout.php).
+ *
+ * Two-column shell: dark side nav + light content pane. Designed to be
+ * self-contained so the admin area does not depend on the marketing-site
+ * stylesheet for its core layout.
+ */
+
+/* Shell ------------------------------------------------------------------ */
+body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* Side navigation -------------------------------------------------------- */
+.admin-side          { background: #0f172a; color: #fff; padding: 20px 0; }
+.admin-side a        { display: block; padding: 10px 20px; color: #cbd5e1; text-decoration: none; }
+.admin-side a.active,
+.admin-side a:hover  { background: #1e293b; color: #fff; }
+.admin-side .brand {
+  font-weight: bold;
+  padding: 0 20px 16px;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 10px;
+}
+
+.admin-main {
+  padding: 24px 32px;
+  background: #f8fafc;
+  overflow: auto;
+}
+
+/* Tables ----------------------------------------------------------------- */
+table.adm {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+table.adm th,
+table.adm td       { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+table.adm th       { background: #f1f5f9; font-weight: 600; }
+table.adm tr:hover { background: #f8fafc; }
+
+/* Status badges (shared with public status page) ------------------------- */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.badge.pending     { background: #fef3c7; color: #92400e; }
+.badge.confirmed   { background: #dcfce7; color: #166534; }
+.badge.rescheduled { background: #dbeafe; color: #1e40af; }
+.badge.completed   { background: #e0e7ff; color: #3730a3; }
+.badge.cancelled   { background: #fee2e2; color: #991b1b; }
+.badge.pending,
+.badge.accepted,
+.badge.declined    { margin-right: 6px; }
+
+/* Dashboard KPI tiles ---------------------------------------------------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.kpi    { background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.kpi .n { font-size: 28px; font-weight: 700; }
+.kpi .l { color: #64748b; font-size: 13px; margin-top: 4px; }
+
+/* Buttons / form controls ----------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn.secondary { background: #e2e8f0; color: #0f172a; }
+
+input, select, textarea {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+label {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #334155;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+/* Flash messages, timeline, misc ---------------------------------------- */
+.flash {
+  padding: 10px 14px;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+.timeline li {
+  list-style: none;
+  background: #fff;
+  padding: 14px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+.muted { color: #64748b; font-size: 13px; }
+h1     { margin-top: 0; }
+
+form.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-bottom: 18px;
+}
+form.filters > div {
+  display: flex;
+  flex-direction: column;
+}

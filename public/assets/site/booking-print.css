@@ -1,0 +1,35 @@
+/*
+ * Print / receipt stylesheet for /booking.php.
+ *
+ * Loaded only when the page is rendered in print or receipt mode (i.e. the
+ * server-rendered receipt PDF / printable view). Keeps the layout narrow,
+ * legible, and hides interactive chrome at print time.
+ */
+
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 24px;
+  color: #222;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #eee;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+@media print {
+  .no-print { display: none; }
+}
